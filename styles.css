@@ -20,6 +20,7 @@ body {
   height: 600px;
   display: grid;
   grid-gap: 15px;
+/* each card is assigned to a letter element using grid-area property */
   grid-template-areas: "t t t t"
                        "m w w w"
                        "p c l g";
@@ -138,3 +139,50 @@ label {
   top: -20px;
   transform: rotate(15deg);
 }
+
+/* Mobile styles (up to 400px)
+always set the mobile breakpoint first, then the tablet breakpoint, 
+then the desktop breakpoint */
+@media (max-width: 400px) {
+  .dashboard {
+    grid-template-areas: "t t"
+                         "m c"
+                         "w l"
+                         "p p"
+                         "g g";
+/* had to use explicit measuremetns for rows to fix padding issues */
+    grid-template-rows: 100px 175px 175px 100px 200px;
+    grid-template-columns: 1fr 1fr;
+    padding: 2rem;
+  }
+
+  .grid-cell {
+    min-width: 0;
+  }
+}
+
+/* Tablet styles (401px to 800px) */
+@media (min-width: 401px) and (max-width: 800px) {
+  .dashboard {
+    grid-template-areas: "t t t"
+                         "m m c"
+                         "p p p"
+                         "w l l"
+                         "g g g";
+    grid-template-rows: 100px 200px 200px 100px 250px;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 2rem;
+  }
+}
+
+/* Desktop styles (800px and above) - no media query needed as these are the base styles */
+/* .title card = grid-area element: t; 
+  .population card = grid-area element: m; 
+  .welcome card = grid-area element: w; 
+  .gdp card = grid-area element: p; 
+  .callingcode card = grid-area element: c; 
+  .govt card = grid-area element: l; 
+  .news card = grid-area element: g; 
+} */
+
+ 
